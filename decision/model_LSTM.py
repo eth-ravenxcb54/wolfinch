@@ -1,6 +1,6 @@
 #! /usr/bin/env python
 # OldMonk Auto trading Bot
-# Desc: Model engine creates trading model crunching data
+# Desc: LSTM (Long Short-Term memory) Model
 # 
 # Copyright 2018, Joshith Rayaroth Koderi. All Rights Reserved.
 #
@@ -27,7 +27,7 @@ log = getLogger ('MODEL')
 log.setLevel(log.DEBUG)
 
 class Model ():
-    EPOCH = 30
+    EPOCH = 300
     BATCH_SIZE = 64
     def __init__(self, X_shape):
         # init preprocessor/scaler as the number of feature layers and o/p layer
