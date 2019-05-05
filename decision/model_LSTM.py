@@ -79,4 +79,7 @@ class Model ():
         Y_pred = self.regressor.predict(X)
         return self.scY.inverse_transform(Y_pred.reshape(-1, 1))   
     
+    def summary(self):
+        self.regressor.summary()    
+    
 #EOF
