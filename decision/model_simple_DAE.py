@@ -21,6 +21,7 @@ from keras.layers import Dense
 from keras.layers import Dropout
 from keras.layers import Flatten
 import  numpy as np
+from keras.models import load_model
 
 from sklearn.preprocessing import MinMaxScaler
 from utils import getLogger
@@ -31,7 +32,7 @@ log.setLevel(log.DEBUG)
 class Model ():
     EPOCH = 300
     BATCH_SIZE = 64
-    def __init__(self, X_shape):
+    def __init__(self, X_shape, load_path=""):
         # init preprocessor/scaler as the number of feature layers and o/p layer
 #         X_shape = X_shape_in[0] * X_shape_in[1]
 #         log.debug ("X_Shape: %s norm_shape: %d"%(str(X_shape_in), X_shape))
@@ -91,6 +92,12 @@ class Model ():
         return self.scY.inverse_transform(Y_pred.reshape(-1, 1))   
     
     def summary(self):
-        self.regressor.summary()    
+        self.regressor.summary()
+        
+    def save(self, path):
+        self.regressor.save(path)
+        
+    def load (self, path):
+        self.
     
 #EOF
