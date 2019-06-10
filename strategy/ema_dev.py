@@ -23,7 +23,7 @@ import numpy as np
 class EMA_DEV(Strategy):
     def __init__ (self, name, period=120, ema_buy_s=50, ema_buy_l=120, ema_sell_s=50, ema_sell_l=120,
                   treshold_pct_buy_s=1, treshold_pct_buy_l=1.5, treshold_pct_sell_s=0.8, treshold_pct_sell_l=1,
-                  timeout_buy = 10, timeout_sell = 10):     
+                  timeout_buy = 50, timeout_sell = 50):     
         self.name = name
         self.period = period
     
