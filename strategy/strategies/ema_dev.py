@@ -20,7 +20,7 @@
 #  along with Wolfinch.  If not, see <https://www.gnu.org/licenses/>.
 
 # from decimal import Decimal
-from .strategy_base import Strategy
+from .strategy import Strategy
 
 
 class EMA_DEV(Strategy):
@@ -87,13 +87,13 @@ class EMA_DEV(Strategy):
             return 0
         
 #         cur_rsi = rsi[-1]
-        rsi21 = self.get_indicator_current(candles, 'RSI', self.rsi)        
-        ema_buy_s = self.get_indicator_current(candles, 'EMA', self.ema_buy_s)
-        ema_buy_l = self.get_indicator_current(candles, 'EMA', self.ema_buy_l)
-        ema_sell_s = self.get_indicator_current(candles, 'EMA', self.ema_sell_s)
-        ema_sell_l = self.get_indicator_current(candles, 'EMA', self.ema_sell_l)
+        rsi21 = self.indicator(candles, 'RSI', self.rsi)        
+        ema_buy_s = self.indicator(candles, 'EMA', self.ema_buy_s)
+        ema_buy_l = self.indicator(candles, 'EMA', self.ema_buy_l)
+        ema_sell_s = self.indicator(candles, 'EMA', self.ema_sell_s)
+        ema_sell_l = self.indicator(candles, 'EMA', self.ema_sell_l)
         
-        cur_close = self.get_indicator_current(candles, 'close')
+        cur_close = self.indicator(candles, 'close')
 
 #         if ema13 > ema21:
 #             self.trend = 'bullish'
