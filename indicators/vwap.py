@@ -33,15 +33,22 @@ class VWAP (Indicator):
         #states
         self.cur_pv = 0
         self.cur_v = 0
+        self.init = False
                 
     def calculate(self, candles):        
         candles_len = len(candles)
         if candles_len < self.period:
+            return 0
+            
+        if self.init == False:
+            self.cur_pv = sum(map(lambda c: c['ohlc'].volume*((c['ohlc'].close + c['ohlc'].high + c['ohlc'].low)/3), candles[-self.period:-1]))
+            self.cur_v = sum(map(lambda c: c['ohlc'].volume, candles[-self.period:-1]))
             old_pv = old_v = 0
+            self.init = True
         else:
             ohlc = candles[-self.period]['ohlc']
-            old_pv = ohlc.volume*((ohlc.close + ohlc.high + ohlc.low)/3.0)
-            old_v = ohlc.volume
+            old_v = ohlc.volume                        
+            old_pv = old_v*((ohlc.close + ohlc.high + ohlc.low)/3.0)
         
         ohlc = candles[-1]['ohlc']
         v = ohlc.volume
@@ -51,6 +58,5 @@ class VWAP (Indicator):
         self.cur_v = self.cur_v - old_v + v
         #calculate vwap
         
-#         log.info ("VWAP: %g"%cur_vwap)
         return float(self.cur_pv / self.cur_v)
         
