@@ -74,8 +74,8 @@ backfill:
    period   : 20  #in Days
 
 simulator:
-   enabled : true
-   backtesting : true 
+   enabled : false
+   backtesting : false 
    
 genetic_optimizer: 
    enabled : false
