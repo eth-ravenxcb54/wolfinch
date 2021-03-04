@@ -47,7 +47,7 @@ exchanges:
       order_type    : market
       fee     : 
          maker : 0.075 #make fee %
-         taker : 0.075df #taker fee %
+         taker : 0.075 #taker fee %
    #cbpro - end
 # exchanges - end
 
